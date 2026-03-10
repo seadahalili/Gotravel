@@ -1,0 +1,272 @@
+body {
+  cursor: pointer;
+}
+.nav__logo a,
+span {
+  color: var(--white-color);
+}
+.nav__menu a,
+.nav__buttons i {
+  color: var(--white-color);
+}
+
+.home__bg {
+  height: 80%;
+}
+
+.home__container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home__title {
+  display: flex;
+}
+
+.destination__img {
+  width: 100%;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: row;
+  background: #121212;
+  border-radius: 20px;
+  overflow: hidden;
+  width: 78%;
+  height: 78%;
+  max-width: 1100px;
+  max-height: 860px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-left {
+  flex: 0 0 52%;
+  padding: 1.6rem;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.modal-left h3 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+.modal-left p {
+  margin: 0;
+  color: #ccc;
+  line-height: 1.5;
+  font-size: 0.98rem;
+}
+.modal-left label {
+  margin: 0.3rem 0 0.15rem;
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+.modal-left select,
+.modal-left input[type="date"] {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  border: none;
+  background: #1e1e1e;
+  color: #fff;
+  font-size: 0.95rem;
+}
+.modal-left .button {
+  background: #4faaff;
+  color: #fff;
+  border: 0;
+  padding: 0.7rem 1.1rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.modal-left .button:hover {
+  background: #1e90ff;
+}
+
+#bookingLink {
+  text-decoration: none;
+  color: #ccc;
+  transition: 0.3s;
+}
+#bookingLink:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.modal-right {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+.modal-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: auto;
+  filter: brightness(1.05) contrast(1.05);
+  border-radius: 1rem;
+}
+
+.modal-right::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 60%;
+  background: linear-gradient(to right, transparent, #00000080);
+  pointer-events: none;
+}
+
+.close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  color: #fff;
+  font-size: 1.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.close:hover {
+  color: red;
+}
+
+/* ====== Breakpoints ====== */
+@media (max-width: 1200px) {
+  .modal-content {
+    width: 82%;
+    height: 82%;
+  }
+  .modal-left {
+    flex-basis: 54%;
+    padding: 1.4rem;
+  }
+  .modal-left h3 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .modal-content {
+    width: 86%;
+    height: 80%;
+  }
+  .modal-left {
+    flex-basis: 56%;
+    padding: 1.2rem;
+  }
+  .modal-left h3 {
+    font-size: 1.6rem;
+  }
+  .modal-left p {
+    font-size: 0.95rem;
+  }
+  .modal-right::after {
+    left: 65%;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    width: 92%;
+    height: 86%;
+    max-height: 820px;
+    flex-direction: column;
+  }
+  .modal-left {
+    order: 2;
+    flex: none;
+    padding: 1.1rem 1rem 1.2rem;
+    gap: 0.5rem;
+  }
+  .modal-left h3 {
+    font-size: 1.45rem;
+  }
+  .modal-left p {
+    font-size: 0.93rem;
+  }
+  .modal-left select,
+  .modal-left input[type="date"] {
+    font-size: 0.92rem;
+    padding: 0.5rem 0.65rem;
+  }
+  .modal-right {
+    order: 1;
+    height: 45%;
+    min-height: 220px;
+  }
+  .modal-right::after {
+    display: none;
+  }
+  .close {
+    top: 10px;
+    right: 12px;
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .modal-content {
+    width: 94%;
+    height: 88%;
+    border-radius: 16px;
+  }
+  .modal-left {
+    padding: 1rem 0.9rem 1.1rem;
+  }
+  .modal-left h3 {
+    font-size: 1.35rem;
+  }
+  .modal-left p {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .modal-left .button {
+    width: 100%;
+  }
+}
+
+@media (min-width: 320px) {
+  .modal-content {
+    width: 95%;
+    height: 90%;
+  }
+  .modal-left {
+    padding: 0.9rem 0.8rem;
+  }
+  .modal-left h3 {
+    font-size: 1.25rem;
+  }
+  .modal-left p {
+    font-size: 0.88rem;
+  }
+  .modal-content {
+    overflow: auto;
+  }
+}
+
+/* High-DPI tweak for image sharpness */
+@media (min-resolution: 2dppx) {
+  .modal-right img {
+    image-rendering: auto;
+  }
+}

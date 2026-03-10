@@ -1,0 +1,246 @@
+/*=============== VARIABLES CSS ===============*/
+:root {
+  --header-height: 3.5rem;
+  /*========== Colors ==========*/
+  /*Color mode HSL(hue, saturation, lightness)*/
+  --title-color: hsl(220, 8%, 10%);
+  --text-color: hsl(220, 8%, 40%);
+  --white-color: hsl(0, 0%, 100%);
+  --black-color: hsl(220, 8%, 6%);
+  --body-color: hsl(220, 8%, 99%);
+  --container-color: hsl(220, 8%, 96%);
+  --opacity-color-30: hsla(0, 0%, 90%, 0.3);
+  --opacity-color-20: hsla(0, 0%, 90%, 0.2);
+
+  /*========== Font and typography ==========*/
+  /*.5rem = 8px | 1rem = 16px ...*/
+  --body-font: "Montserrat", sans-serif;
+  --second-font: "Dancing Script", cursive;
+  --biggest-font-size: 3rem;
+  --big-font-size: 1.5rem;
+  --h1-font-size: 1.5rem;
+  --h2-font-size: 1.25rem;
+  --h3-font-size: 1rem;
+  --normal-font-size: 0.938rem;
+  --small-font-size: 0.813rem;
+
+  /*========== Font weight ==========*/
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semi-bold: 600;
+  --font-bold: 700;
+
+  /*========== z index ==========*/
+  --z-tooltip: 10;
+  --z-fixed: 100;
+}
+
+/*========== Responsive typography ==========*/
+@media screen and (min-width: 1150px) {
+  :root {
+    --biggest-font-size: 6rem;
+    --big-font-size: 3rem;
+    --h1-font-size: 2.25rem;
+    --h2-font-size: 1.5rem;
+    --h3-font-size: 1.25rem;
+    --normal-font-size: 1rem;
+    --small-font-size: 0.875rem;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--body-font);
+}
+
+section {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  animation: changeBackground 50s infinite;
+  filter: blur(6px);
+  transform: scale(1.05);
+}
+
+@keyframes changeBackground {
+  0% {
+    background-image: url("https://images.unsplash.com/photo-1749226707461-de8a7da679fd?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  }
+  25% {
+    background-image: url("https://plus.unsplash.com/premium_photo-1666874681316-023c0fc7a4be?w=1000&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTN8fGZvcmVzdHxlbnwwfHwwfHx8MA%3D%3D");
+  }
+  50% {
+    background-image: url("https://images.unsplash.com/photo-1533371452382-d45a9da51ad9?w=1000&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDc3fDZzTVZqVExTa2VRfHxlbnwwfHx8fHw%3D");
+  }
+  75% {
+    background-image: url("https://plus.unsplash.com/premium_photo-1669927131902-a64115445f0f?w=1000&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8Y2l0eXxlbnwwfHwwfHx8MA%3D%3D");
+  }
+  100% {
+    background-image: url("https://images.unsplash.com/20/dusty-sky.JPG?w=1000&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGRlc2VydHxlbnwwfHwwfHx8MA%3D%3D");
+  }
+}
+
+.login-box {
+  background-color: var(--opacity-color-20);
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  width: 400px;
+  height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h2 {
+  font-size: 2rem;
+  text-align: center;
+  /* margin-bottom: 1.5rem; */
+  color: var(--white-color);
+}
+
+.input-box {
+  position: relative;
+  width: 20rem;
+  margin: 30px 0;
+  border-bottom: 2px solid var(--white-color);
+}
+
+.input-box label {
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  transform: translateY(-50%);
+  font-size: var(--normal-font-size);
+  color: var(--white-color);
+  pointer-events: none;
+  transition: 0.5s;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+  top: -5px;
+}
+
+.input-box input {
+  width: 100%;
+  height: 50px;
+  padding: 0 35px 0 5px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: var(--normal-font-size);
+  color: var(--white-color);
+}
+
+.input-box .icon {
+  position: absolute;
+  right: 8px;
+  color: var(--white-color);
+  font-size: var(--text-color);
+  line-height: 57px;
+}
+
+.remember-forgot {
+  margin: -15px 0 15px;
+  font-size: var(--small-font-size);
+  color: var(--white-color);
+  display: flex;
+  justify-content: space-between;
+}
+
+.remember-forgot label input {
+  margin-right: 3px;
+}
+
+.remember-forgot a {
+  color: var(--white-color);
+  text-decoration: none;
+}
+
+.remember-forgot a:hover {
+  text-decoration: underline;
+}
+
+button {
+  width: 100%;
+  height: 40px;
+  background: var(--opacity-color-20);
+  border: none;
+  outline: none;
+  border-radius: 40px;
+  font-size: var(--normal-font-size);
+  color: var(--white-color);
+  font-weight: var(--font-medium);
+}
+
+button:hover {
+  background: var(--opacity-color-30);
+}
+
+.register-link {
+  font-size: var(--small-font-size);
+  color: var(--white-color);
+  text-align: center;
+  margin: 25px 0 10px;
+}
+
+.register-link p a {
+  color: var(--white-color);
+  text-decoration: none;
+  font-weight: var(--font-semi-bold);
+}
+
+.register-link p a:hover {
+  text-decoration: underline;
+}
+
+.message {
+  font-size: var(--normal-font-size);
+  text-align: center;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  font-weight: var(--font-medium);
+}
+
+.message.success {
+  background-color: hsla(145, 63%, 49%, 0.3);
+  color: var(--white-color);
+  font-size: var(--small-font-size);
+}
+
+.message.error {
+  background-color: hsla(0, 100%, 50%, 0.3);
+  color: var(--white-color);
+  font-size: var(--small-font-size);
+}
+
+@media (max-width: 360px) {
+  .login-box {
+    width: 100%;
+    height: 100vh;
+    border: none;
+    border-radius: 0;
+  }
+
+  .input-box {
+    width: 290px;
+  }
+}

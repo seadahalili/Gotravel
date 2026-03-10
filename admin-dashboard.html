@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--=============== FAVICON ===============-->
+    <link
+      rel="shortcut icon"
+      href="assets/img/favicon.png"
+      type="image/x-icon"
+    />
+    <!--=============== REMIXICONS ===============-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <!--=============== SWIPER CSS ===============-->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/admin-dashboard.css" />
+    <title>Dashboard</title>
+  </head>
+  <body>
+    <header class="header" id="header">
+      <nav class="nav container">
+        <a href="#" class="nav__logo">
+          <img src="assets/img/logo.svg" alt="image" />
+          <span>GoTravel</span>
+        </a>
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list">
+            <li> <a href="#serviceContainer" class="nav__link">Plane tickets</a> </li>
+            <li><a href="bus-tickets.html" class="nav__link">Bus tickets</a></li>
+            <li> <a href="see-reservations.html" class="nav__link">See reservations</a> </li>
+            <li> <a href="index.html" onclick="logout()" class="nav__link button__opa-3">Log Out</a> </li>
+          </ul>
+          <!--Close Button-->
+          <div class="nav__close" id="nav-close">
+            <i class="ri-close-large-line"></i>
+          </div>
+        </div>
+
+        <div class="nav__buttons">
+          <i class="ri-moon-fill nav__theme" id="theme-button"></i>
+          <!--Toggle button-->
+          <div class="nav__toggle" id="nav-toggle">
+            <i class="ri-apps-2-fill"></i>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main section" id="admin">
+      <section class="container">
+        <h2 class="section__title">Admin</h2>
+
+        <form id="adminForm" class="grid" style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem">
+          <input type="text" id="from" placeholder="From" class="join__input inline-input" required />
+          <input type="text" id="to" placeholder="To" class="join__input inline-input" required />
+          <input type="time" id="departureTime" placeholder="Departure Time" class="join__input inline-input" required />
+          <input type="text" id="title" placeholder="Title" class="join__input inline-input" required />
+          <input type="text" id="description" placeholder="Description" class="join__input inline-input" required />
+          <input type="number" id="price" placeholder="Price" class="join__input inline-input" required />
+          <input type="url" id="photo" placeholder="Photo link (Unsplash)" class="join__input inline-input" required />
+          <!-- Vendose NGJITAS me input-in #photo -->
+          <div class="unsplash-row">
+            <input id="unsplashQuery" type="text" class="join__input inline-input" placeholder="Kerko foto ne Unsplash (p.sh. Paris night)" />
+            <button id="unsplashSearchBtn" type="button" class="button button__opa-30" >Kerko foto </button>
+          </div>
+          <!-- Modal i vogel per zgjedhjen e fotove -->
+          <div id="unsplashModal" class="unsplash__modal">
+            <div class="modal__div">
+              <span id="unsplashClose">&times;</span>
+              <h3>Zgjidh nje foto</h3>
+              <div id="unsplashGrid"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="button">Add</button>
+          <button type="button" id="saveChanges" class="button" style="display: none" >Save changes</button>
+        </form>
+
+        <button id="clearAll" class="button button__opa-30" style="margin-bottom: 2rem" >Clear all</button>
+        <div id="serviceContainer" class="destination__container grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer1">
+      <span class="footer__copy">&#169; All Rights Reserved By GoTravel</span>
+    </footer>
+    <!--========== SCROLL UP ==========-->
+    <a href="" class="scrollup" id="scroll-up">
+      <i class="ri-arrow-up-line"></i>
+    </a>
+    <!--=============== SCROLLREVEAL ===============-->
+    <script src="assets/js/scrollreveal.min.js"></script>
+    <!--=============== SWIPER JS ===============-->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <!--=============== MAIN JS ===============-->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/admin-dashboard.js"></script>
+  </body>
+</html>

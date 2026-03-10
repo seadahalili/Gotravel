@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--=============== FAVICON ===============-->
+    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon" />
+    <!--=============== REMIXICONS ===============-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" />
+    <!--=============== SWIPER CSS ===============-->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/book-bus.css">
+
+    <title>Bus tickets</title>
+  </head>
+  <body>
+     <header class="header" id="header">
+      <nav class="nav container">
+        <a href="#" class="nav__logo">
+          <img src="assets/img/logo.svg" alt="image" />
+          <span>GoTravel</span>
+        </a>
+
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list">
+            <li> <a href="#home" class="nav__link active-link">Home</a> </li>
+            <li> <a href="#search" class="nav__link">Search</a> </li>
+            <li> <a href="#footer" class="nav__link">Contact us</a> </li>
+            <li> <a href="index.html" class="nav__link">Go Back</a> </li>
+          </ul>
+          <!--Close Button-->
+          <div class="nav__close" id="nav-close">
+            <i class="ri-close-large-line"></i>
+          </div>
+        </div>
+
+        <div class="nav__buttons">
+          <!--Theme button-->
+          <i class="ri-moon-fill nav__theme" id="theme-button"></i>
+
+          <!--Toggle button-->
+          <div class="nav__toggle" id="nav-toggle">
+            <i class="ri-apps-2-fill"></i>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="home section" id="home">
+        <img src="assets/img/home-bg.png" alt="image" class="home__bg" />
+        <div class="home__blur"></div>
+        <div class="home__container">
+          <div class="home__data">
+            <h1 class="home__title"> Make Your Reservation</h1>
+          </div>
+        </div>
+      </section>
+      
+      <section class="bus__section destination section">
+        <h2 class="section__title">Zgjidh nje udhetim me autobus</h2>
+        
+        <section class="filter__box" id="search"><!-- Filtrim -->
+          <input type="text" id="searchCity" placeholder="Kerko qytetin..." />
+          <input type="time" id="searchTime" />
+          <button id="clearFilters">Pastro filtrat</button>
+        </section>
+        
+        <div id="busContainer" class="bus__cards"></div><!-- Lista e biletave -->
+      </section>
+      
+      <div id="ticketModal" class="modal entry-modal"><!-- Modal per detaje -->
+        <section class="modal_1">
+          <div class="modal-content container entry__container">
+            <span id="closeModal" class="close">&times;</span>
+            <img id="modalPhoto" class="modal-img" />
+            <h3 id="modalRoute"></h3>
+            <p><strong>Ora:</strong> <span id="modalTime"></span></p>
+            <p><strong>Çmimi:</strong> €<span id="modalPrice"></span></p>
+          
+           <label for="bookingDate">Zgjidh daten:</label>
+           <input type="date" id="bookingDate" required>
+           <br><button id="confirmBooking" class="btn__book">Rezervo</button>
+          </div>
+        </section>
+     </div>
+    </main>
+    
+    <footer class="footer" id="footer">
+      <div class="footer__container container grid">
+        <a href="#" class="footer__logo">
+          <img src="assets/img/logo.svg" alt="image" />
+          <span>GoTravel</span>
+        </a>
+        <section class="footer__content grid">
+          <div>
+            <h3 class="footer__title">About</h3> 
+            <ul class="footer__links">
+              <li> <a href="#" class="footer__link">About Us</a> </li>
+              <li> <a href="#" class="footer__link">Features</a> </li>
+              <li> <a href="#" class="footer__link">News & Blogs</a> </li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 class="footer__title">Contact</h3>
+            <ul class="footer__links">
+              <li> <a href="#" class="footer__link">Call Center</a> </li>
+              <li> <a href="#" class="footer__link">Support</a> </li>
+              <li> <a href="#" class="footer__link">Contact Us</a> </li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 class="footer__title">Support</h3>
+            <ul class="footer__links">
+              <li> <a href="#" class="footer__link">Privacy Policy</a> </li>
+              <li> <a href="#" class="footer__link">Terms & Services</a> </li>
+              <li> <a href="#" class="footer__link">Payments</a> </li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 class="footer__title">Social</h3>
+            <div class="footer__social">
+              <a href="https://www.facebook.com/" target="_blank" class="footer__social-link">
+                <i class="ri-facebook-circle-fill"></i>
+              </a>
+              <a href="https://www.instagram.com/" target="_blank" class="footer__social-link">
+                <i class="ri-instagram-fill"></i>
+              </a>
+              <a href="https://twitter.com/" target="_blank" class="footer__social-link">
+                <i class="ri-twitter-x-fill"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <span class="footer__copy">&#169; All Rights Reserved By GoTravel</span>
+    </footer>
+
+    <!--========== SCROLL UP ==========-->
+    <a href="" class="scrollup" id="scroll-up">
+      <i class="ri-arrow-up-line"></i>
+    </a>
+    <!--=============== SCROLLREVEAL ===============-->
+    <script src="assets/js/scrollreveal.min.js"></script>
+    <!--=============== SWIPER JS ===============-->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <!--=============== MAIN JS ===============-->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/book-bus.js"></script>
+  </body>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" /> 
+    <link rel="stylesheet" href="assets/css/variables.css" />
+    <link rel="stylesheet" href="assets/css/admin.css" />
+    <title>Admin</title>
+  </head>
+  <body>
+    <section>
+      <div class="hero-bg"></div>
+      <div class="login-box">
+        <form id="auth-form">
+          <h2>Login</h2>
+          <div class="input-box">
+            <span class="icon"><i class="ri-mail-fill"></i></span>
+            <input type="email" id="email" />
+            <label>Email</label>
+          </div>
+
+          <div class="input-box">
+            <span class="icon"><i class="ri-lock-fill"></i></span>
+            <input type="password" id="password" />
+            <label>Password</label>
+          </div>
+
+          <div class="remember-forgot">
+            <label> <input type="checkbox" id="remember-forgot" />Remember me </label>
+            <a href="#">Forgot password?</a>
+          </div>
+          <button type="submit" id="actionBtn">Login</button>
+
+          <div class="register-link">
+            <p>Don't have an account?<a href="?register">Register</a></p>
+          </div>
+
+          <div id="message" class="form-message"></div>
+        </form>
+      </div>
+    </section>
+
+    <script src="assets/js/admin.js"></script>
+  </body>
+</html>
